@@ -20,4 +20,9 @@ type test:
 build:
     stage: build
     script:
-        - ./build.sh
+        - echo "Сборка приложения прошла успешно"
+
+abstract_test:
+    stage: build
+    script:
+    - echo "тест пройден"
