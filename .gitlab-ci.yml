@@ -7,28 +7,28 @@ stages:
   - prod 
 
 install_env:
-      stage: test
-      script: 
-          - echo "test 1"
+  stage: test
+  script: 
+    - echo "test 1"
 
 run_tests:
-      stage: test
-      script: 
-          - echo "test 2"
+  stage: test
+  script: 
+    - echo "test 2"
 
-linter:
-      stage: test
-      script: 
-          - echo "test linter"
+linters:
+  stage: test
+  script: 
+    - echo "test linter"
 
 build:
-    stage: build
-    script:
-        - echo "running ./build.sh"
+  stage: build
+  script:
+    - echo "running ./build.sh"
 
 test_after_build:
-    stage: test2
-    script:
+  stage: test2
+  script:
     - echo "test after build 1"
 
 deploy dev:
