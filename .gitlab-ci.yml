@@ -31,28 +31,18 @@ test_after_build:
   script:
     - echo "test after build 1"
 
-deploy dev:
-  stage: dev
+deploy website:
+  stage: stage
   script:
-    - echo 'running ./buld.sh'
+    - cp -r ./html/* /var/www/html
   when: manual
+  tags:
+    - stage-shell
   only:
     refs:
       - tags
       - master
       - /^release.*$/
-
-deploy stage:
-  stage: stage
-  script:
-    - echo 'running ./buld.sh'
-  when: manual
-  only: 
-    refs:
-      - tags
-      - master
-      - /^release.*$/
-
 
 deploy prod:
   stage: prod
