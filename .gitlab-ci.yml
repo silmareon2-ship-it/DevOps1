@@ -47,11 +47,14 @@ deploy website:
 deploy prod:
   stage: prod
   script:
-    - tar -czvf archive.tar html/
+    - rm -f /var/www/html/archive.tar 
+    - tar -czvf /var/www/html/archive.tar html/
   artifacts:
     paths:
       - archive.tar
   when: manual 
+  tags:
+    - stage-shell 
   only:
     refs:
       - tags
