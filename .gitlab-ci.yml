@@ -47,7 +47,10 @@ deploy website:
 deploy prod:
   stage: prod
   script:
-    - echo 'running ./buld.sh'
+    - tar -czvf archive.tar html/
+  artifacts:
+    paths:
+      - archive.tar
   when: manual 
   only:
     refs:
