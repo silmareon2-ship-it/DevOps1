@@ -3,7 +3,10 @@
 
   vars:
     project_path: /var/www
-    repositiry: https://gitlab.skillbox.ru/deploy_react_app_to_the_cloud.git
+    repositiry: https://gitlab.skillbox.ru/mikhail_fedoseev_2/yrn.git
+
+  environment:
+    REACT_APP_WEBSITE_PREFIX: "Mikhail Fedoseev"
 
 
   tasks:
@@ -69,6 +72,7 @@
       git:
         repo: "{{ repositiry }}"
         dest: "{{ release_path }}"
+        key_file: /home/ubuntu/.ssh/gitlab
 
 
     - name: Add IP address of instance to main site 
@@ -92,8 +96,6 @@
       command: "yarn build"
       args:
         chdir: "{{ release_path }}"
-      environment:
-        REACT_APP_WEBSITE_PREFIX: Ansible
 
     - name: Update Symlink
       file:

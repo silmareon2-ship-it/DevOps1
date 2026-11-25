@@ -14,8 +14,8 @@ provider "yandex" {
   zone      = "ru-central1-a"
 }
 
-data "yandex_compute_image" "my-ubuntu-2004-1" {
-  family = "ubuntu-2004-lts"
+data "yandex_compute_image" "my-ubuntu-2404-lts" {
+  family = "ubuntu-2404-lts"
 }
 
 resource "yandex_compute_instance" "my-vm-1" {
@@ -30,7 +30,7 @@ resource "yandex_compute_instance" "my-vm-1" {
 
   boot_disk {
     initialize_params {
-      image_id = "${data.yandex_compute_image.my-ubuntu-2004-1.id}"
+      image_id = "${data.yandex_compute_image.my-ubuntu-2404-lts.id}"
     }
   }
 
