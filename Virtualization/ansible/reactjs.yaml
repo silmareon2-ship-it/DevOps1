@@ -3,7 +3,7 @@
 
   vars:
     project_path: /var/www
-    repository: https://gitlab.skillbox.ru/deploy_react_app_to_the_cloud.git 
+    repository: https://gitlab.skillbox.ru/mikhail_fedoseev_2/deploy_react_app_to_the_cloud.git
 
 
   tasks:
@@ -40,7 +40,7 @@
           - yarn
           - npm
           - nodejs
-          - nginx
+         # - nginx
 
     - name: Delete the html file 
       file:
@@ -74,10 +74,10 @@
         recurse=yes
         state=directory
 
-    - name: Clone the repository
-      git:
-        repo: "{{ repository }}"
-        dest: "{{ release_path }}"
+   # - name: Clone the repository
+    #  git:
+     #   repo: "{{ repository }}"
+      #  dest: "{{ release_path }}"
 
     - name: Add IP address of instance to main site 
       replace:
@@ -108,29 +108,31 @@
         state: mounted
         fstype: none
 
-    - name: Install packages based on package.json.
-      npm:
-        path: "{{ release_path }}"
-      ignore_errors: yes
+  #  - name: Install packages based on package.json.
+   #   npm:
+    #    path: "{{ release_path }}"
+     # ignore_errors: yes
 
     - name: YARN install
-      command: "yarn install"
+      command: "yarn install --network-timeout 300000 --network-concurrency 2 --frozen-lockfile"
       args:
         chdir: "{{ release_path }}"
       ignore_errors: yes      
       environment:
         REACT_APP_WEBSITE_PREFIX: Ansible
 
-    - name: Yarn Build
-      command: "yarn build"
-      args:
-        chdir: "{{ release_path }}"
-      environment:
-        REACT_APP_WEBSITE_PREFIX: Ansible
-      ignore_errors: yes
+   # - name: Yarn Build
+    #  command: "yarn install --network-timeout 300000 --network-concurrency 2 --frozen-lockfile"
+     # args:
+      #  chdir: "{{ release_path }}"
+     # environment:
+      #  REACT_APP_WEBSITE_PREFIX: Ansible
+     # ignore_errors: yes
       
-    - name: Update Symlink
-      file:
-        src={{ release_path }}/build
-        dest={{ current_path }}
-        state=link
+    #- name: Update Symlink
+     # file:
+      #  src={{ release_path }}/build
+       # dest={{ current_path }}
+       # state=link
+
+
