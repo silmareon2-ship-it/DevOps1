@@ -3,7 +3,7 @@
 
   vars:
     project_path: /var/www
-    repository: https://gitlab.skillbox.ru/deploy_react_app_to_the_cloud.git 
+    repository: https://gitlab.skillbox.ru/mikhail_fedoseev_2/deploy_react_app_to_the_cloud.git
 
 
   tasks:
@@ -134,3 +134,5 @@
         src={{ release_path }}/build
         dest={{ current_path }}
         state=link
+
+
