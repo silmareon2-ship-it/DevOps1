@@ -85,7 +85,7 @@ resource "yandex_compute_instance_group" "autoscale-group" {
       network_id = yandex_vpc_network.default.id
       subnet_ids = [
         yandex_vpc_subnet.my-sn-a.id,
-        yandex_vpc_subnet.my-sn-b.id
+        yandex_vpc_subnet.my-sn-d.id
       ]
       security_group_ids = [ yandex_vpc_security_group.my-sg-1.id ]
       nat                = true
@@ -116,7 +116,7 @@ resource "yandex_compute_instance_group" "autoscale-group" {
   allocation_policy {
     zones = [
       "ru-central1-a",
-      "ru-central1-b"
+      "ru-central1-d"
     ]
   }
 
@@ -155,6 +155,7 @@ resource "yandex_compute_instance" "reactjs" {
   network_interface {
     subnet_id = yandex_vpc_subnet.my-sn-a.id
     nat = true
+    security_group_ids = [ yandex_vpc_security_group.my-sg-1.id ]
   }
 
   metadata = {
@@ -176,8 +177,8 @@ resource "yandex_vpc_subnet" "my-sn-a" {
   v4_cidr_blocks = ["192.168.10.0/24"]
 }
 
-resource "yandex_vpc_subnet" "my-sn-b" {
-  zone           = "ru-central1-b"
+resource "yandex_vpc_subnet" "my-sn-d" {
+  zone           = "ru-central1-d"
   network_id     = yandex_vpc_network.default.id
   v4_cidr_blocks = ["192.168.20.0/24"]
 }
