@@ -1,0 +1,16 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for nginx
+    - name: "default nginx config"
+      file:
+        path: "/etc/nginx/sites-enabled/default"
+        state: "absent"
+        
+    - name: "deploy config"
+      notify: "nginx reload"
+      template:
+        src: "nginx.conf.j2"
+        dest: "/etc/nginx/sites-enabled/react.silmaril.ru.conf"
+        owner: "root"
+        group: "root"
+        mode: "0644"
