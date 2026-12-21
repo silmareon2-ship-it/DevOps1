@@ -1,0 +1,13 @@
+- hosts: reactjs_servers
+  vars:
+    project_path: /var/www/react_app
+  roles:
+    - reactapp
+
+- hosts: nginx_servers
+  vars: 
+    reactjs_host_ip: "{{ hostvars.reactjs.ansible_default_ipv4.address }}"
+  roles:
+    - nginx
+ 
+ 
